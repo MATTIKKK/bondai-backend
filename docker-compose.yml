@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: bondai_postgres
+    environment:
+      POSTGRES_USER: bondai
+      POSTGRES_PASSWORD: bondai123
+      POSTGRES_DB: bondai_db
+    ports:
+      - "5432:5432"
+    volumes:
+      - bondai_db_data:/var/lib/postgresql/data
+
+volumes:
+  bondai_db_data:
